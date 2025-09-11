@@ -76,6 +76,7 @@ Note: Use underscore flag names (e.g., `--near_dedupe`, `--dry_run`). Dashed ali
 - `--codec`: Video codec, e.g., `libx264` (default) or `h264_videotoolbox` (macOS HW encode).
 - `--crf`: Quality factor (lower = better). With `h264_videotoolbox`, start around 20–22. Default: `18`.
 - `--preset`: x264 speed/quality preset (`ultrafast`..`veryslow`). Ignored by `h264_videotoolbox`. Default: `medium`.
+- `--yes`: Proceed without interactive confirmation.
 - `--near_dedupe`: Enable near-duplicate detection using perceptual hash (pHash).
 - `--near_threshold`: Max Hamming distance to consider images near-duplicates. Typical 5–8. Default: `6`.
 - `--dry_run`: With `--near_dedupe`, only analyze/report near-duplicates (and write `--report` if provided) then exit early — no MP4 is created. Without `--near_dedupe`, this flag has no effect.
@@ -85,6 +86,8 @@ Note: Use underscore flag names (e.g., `--near_dedupe`, `--dry_run`). Dashed ali
 - Exact duplicates (same MD5) are skipped automatically.
 - Transition durations are clamped so they never exceed half of a clip’s duration.
 - For very large batches, consider lowering `--fps` or using hardware encoding (`--codec h264_videotoolbox` on macOS) to speed up export.
+- Before rendering, the script prints an estimated total time based on a short sample encode (or a heuristic fallback) and asks for confirmation unless `--yes` is passed.
+- During image preparation, a per-image progress bar is shown (requires `tqdm`; falls back gracefully otherwise).
 - Output is forced to `yuv420p` for broad compatibility.
 
 ### Troubleshooting

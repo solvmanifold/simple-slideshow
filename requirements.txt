@@ -2,3 +2,4 @@ moviepy==1.0.3
 decorator<5
 pillow<10
 imagehash==4.3.2
+tqdm>=4.66.0
