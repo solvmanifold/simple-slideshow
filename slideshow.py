@@ -45,7 +45,7 @@ def main():
                    help="Number of random images to include in bitrate sample (default 4)")
     p.add_argument("--est_min_sample_seconds", type=float, default=6.0,
                    help="Minimum duration for the bitrate sample timeline (default 6s)")
-    p.add_argument("--est_margin", type=float, default=1.25,
+    p.add_argument("--est_margin", type=float, default=1.12,
                    help="Safety margin multiplier for size estimate (default 1.25x)")
 
     # Near-duplicate controls
