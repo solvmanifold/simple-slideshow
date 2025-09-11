@@ -77,6 +77,9 @@ Note: Use underscore flag names (e.g., `--near_dedupe`, `--dry_run`). Dashed ali
 - `--crf`: Quality factor (lower = better). With `h264_videotoolbox`, start around 20–22. Default: `18`.
 - `--preset`: x264 speed/quality preset (`ultrafast`..`veryslow`). Ignored by `h264_videotoolbox`. Default: `medium`.
 - `--yes`: Proceed without interactive confirmation.
+- `--est_samples`: Number of random images to include in bitrate sample (default 4).
+- `--est_min_sample_seconds`: Minimum duration for bitrate sample timeline (default 6s).
+- `--est_margin`: Safety margin multiplier applied to size estimate (default 1.25).
 - `--near_dedupe`: Enable near-duplicate detection using perceptual hash (pHash).
 - `--near_threshold`: Max Hamming distance to consider images near-duplicates. Typical 5–8. Default: `6`.
 - `--dry_run`: With `--near_dedupe`, only analyze/report near-duplicates (and write `--report` if provided) then exit early — no MP4 is created. Without `--near_dedupe`, this flag has no effect.
@@ -86,8 +89,15 @@ Note: Use underscore flag names (e.g., `--near_dedupe`, `--dry_run`). Dashed ali
 - Exact duplicates (same MD5) are skipped automatically.
 - Transition durations are clamped so they never exceed half of a clip’s duration.
 - For very large batches, consider lowering `--fps` or using hardware encoding (`--codec h264_videotoolbox` on macOS) to speed up export.
-- Before rendering, the script prints an estimated total time based on a short sample encode (or a heuristic fallback) and asks for confirmation unless `--yes` is passed.
-- During image preparation, a per-image progress bar is shown (requires `tqdm`; falls back gracefully otherwise).
+- Before rendering, the script prints:
+  - Estimated image processing time
+  - Estimated encoding time (from a short representative sample)
+  - Estimated total time
+  - Estimated output size on disk (with safety margin; tune via `--est_*` flags)
+  Then it asks for confirmation unless `--yes` is passed.
+- Two progress bars are shown (requires `tqdm`; falls back gracefully otherwise):
+  - Rendering images (per-image)
+  - Encoding video (seconds encoded)
 - Output is forced to `yuv420p` for broad compatibility.
 
 ### Troubleshooting
