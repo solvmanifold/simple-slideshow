@@ -100,6 +100,40 @@ Note: Use underscore flag names (e.g., `--near_dedupe`, `--dry_run`). Dashed ali
   - Encoding video (seconds encoded)
 - Output is forced to `yuv420p` for broad compatibility.
 
+### Add background audio to the slideshow (optional)
+- Script location: `scripts/post_audio.sh` (make sure it’s executable)
+- Requirements: `ffmpeg`, `ffprobe`, and `bc` (for the script’s float math)
+  - macOS: `brew install ffmpeg bc`
+  - Linux: install via your distro package manager
+- Usage examples (run after your MP4 is rendered):
+
+Add all audio files from a directory, crossfade between tracks, normalize loudness, and fade out the ending:
+```bash
+bash scripts/post_audio.sh \
+  --video slideshow.mp4 \
+  --audio_dir ./music \
+  --out slideshow_with_audio.mp4 \
+  --bitrate 192k \
+  --codec aac \
+  --fade 3 \
+  --crossfade 1 \
+  --loudnorm
+```
+
+Specify files explicitly (no crossfade):
+```bash
+bash scripts/post_audio.sh \
+  --video slideshow.mp4 \
+  --audio_files track1.mp3 track2.m4a \
+  --out slideshow_with_audio.mp4 \
+  --crossfade 0
+```
+
+Notes:
+- If playlist duration >= video, the script trims the audio to video length and fades the last `--fade` seconds.
+- If playlist duration < video, it loops the playlist and cuts at video length, applying the end fade.
+- The video stream is copied (no re-encode). Only audio is encoded per `--codec`/`--bitrate`.
+
 ### Troubleshooting
 - FFmpeg not found: Ensure `ffmpeg` is installed and available in your PATH (`ffmpeg -version`).
 - Image orientation issues: EXIF orientation is respected; if a file fails to load, it will be kept but logged.
